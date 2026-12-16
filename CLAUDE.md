@@ -10,16 +10,10 @@ Arcade Vault: an online platform to play games and compete for the highest score
 
 Development follows Spec Driven Design using the `/spec` and `/spec-impl` skills from `Klerith/fernando-skills` (install: `npx skills@latest add Klerith/fernando-skills`). Write or update the spec before implementing a feature.
 
-## Commands
 
-Package manager is pnpm (`packageManager: pnpm@11.21.0`).
+## Skills
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
 
-- `pnpm dev` — dev server (Turbopack)
-- `pnpm build` — production build (also runs type checking)
-- `pnpm start` — serve the production build
-- `pnpm lint` — ESLint (flat config, `eslint-config-next` core-web-vitals + typescript)
-
-No test runner is configured yet.
 
 ## Stack and configuration
 
