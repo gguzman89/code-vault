@@ -155,7 +155,9 @@ app/
 - **Sí:** reusar las clases de `app/globals.css` ya portadas. Fidelidad máxima al diseño; Tailwind solo para ajustes puntuales.
 - **No:** reescribir estilos en Tailwind. Riesgo de divergir del diseño.
 - **Sí:** `notFound()` con `app/not-found.tsx` temático.
-- **Sí:** `generateStaticParams` en rutas `[id]`. Con `cacheComponents` permite prerender sin Suspense sobre `params`.
+- **Sí:** `generateStaticParams` en rutas `[id]`. Prerenderiza las 8 páginas de cada ruta en build.
+- **Sí:** `export const instant = false` en `/juegos/[id]` y `/juegos/[id]/jugar`. Leer `params` fuera de `<Suspense>` impide reusar el App Shell entre links aunque haya `generateStaticParams`; bloquear la navegación mantiene `notFound()` con status 404 real.
+- **No:** `<Suspense>` con esqueletos alrededor de `params`. Navegación instantánea, pero exige diseñar esqueletos y `notFound()` en streaming devuelve status 200. Revisar al migrar a base de datos.
 - **Sí:** componentes en `app/_components/`. El prefijo `_` los excluye del routing.
 - **Sí:** filtros de biblioteca y tabs del salón como estado de cliente, igual que el template.
 - **No:** filtros en query string. No pedido; se puede sumar después.
@@ -164,7 +166,7 @@ app/
 
 | Riesgo | Mitigación |
 | --- | --- |
-| `cacheComponents` exige Suspense al leer `params` o datos no cacheados | `generateStaticParams` en rutas `[id]` y `"use cache"` en `app/data/`. Revisar `node_modules/next/dist/docs/messages/blocking-route.md` si falla el build. |
+| `cacheComponents` exige Suspense al leer `params` o datos no cacheados | `generateStaticParams` en rutas `[id]`, `"use cache"` en `app/data/` y `instant = false` en rutas `[id]` (ver `node_modules/next/dist/docs/messages/instant-shell-url-data.md`). |
 | `usePathname` en el navbar del layout raíz requiere Suspense en rutas dinámicas | Las rutas dinámicas tienen `generateStaticParams`. Si el build falla, envolver `Nav` en `<Suspense>`. |
 | Diferencias de hidratación por `toLocaleString` entre servidor y cliente | Locale explícito `"es-ES"` en todo formateo. |
 | Nombres de clases del template no portados a `globals.css` | Verificar cada clase usada contra `app/globals.css` antes de cada paso. |

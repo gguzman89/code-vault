@@ -2,6 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGame, getGames } from "@/app/data/games";
 
+// Reads `params` at the top of the page (needed for notFound() with a real 404),
+// so navigation blocks instead of reusing a shared App Shell. Pages are still
+// prerendered at build time via generateStaticParams.
+export const instant = false;
+
 export async function generateStaticParams() {
   const games = await getGames();
   return games.map((game) => ({ id: game.id }));

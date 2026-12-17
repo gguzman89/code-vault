@@ -4,6 +4,11 @@ import { Leaderboard } from "@/app/_components/leaderboard";
 import { getGame, getGames } from "@/app/data/games";
 import { getScores } from "@/app/data/scores";
 
+// Reads `params` at the top of the page (needed for notFound() with a real 404),
+// so navigation blocks instead of reusing a shared App Shell. Pages are still
+// prerendered at build time via generateStaticParams.
+export const instant = false;
+
 export async function generateStaticParams() {
   const games = await getGames();
   return games.map((game) => ({ id: game.id }));
