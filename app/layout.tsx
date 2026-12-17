@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { Courier_Prime, JetBrains_Mono, Press_Start_2P } from "next/font/google";
+import { Footer } from "./_components/footer";
+import { Nav } from "./_components/nav";
 import "./globals.css";
 
 const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
   subsets: ["latin"],
+  // Press Start 2P lacks symbols like ≡ ♥ ★; without the size-adjusted fallback
+  // they render with system-ui at the same size as the reference template.
+  adjustFontFallback: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -34,7 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <div className="av-bg" aria-hidden="true" />
         <div className="av-noise" aria-hidden="true" />
-        <div id="root">{children}</div>
+        <div id="root">
+          <Nav />
+          <main className="av-main">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );
