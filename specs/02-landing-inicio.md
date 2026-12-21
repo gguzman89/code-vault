@@ -149,6 +149,7 @@ Solo `reveal.tsx` es client.
 - **Sí:** respetar `prefers-reduced-motion`. Accesibilidad.
 - **Sí:** solo `reveal.tsx` es client. El resto queda en server components; menos JS en cliente.
 - **Sí:** mini cards como `next/link`. Navegación nativa y prefetch.
+- **Sí:** "DESLIZA ▼" en flujo normal, 48px debajo de los CTAs, en vez del `position: absolute; bottom: -20px` del template. En el template se superponía a los botones. Pedido del usuario.
 - **Sí:** componentes de la landing en `app/_components/home/`. Agrupa piezas que solo usa `/`.
 
 ## Riesgos
