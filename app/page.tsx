@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { Activity } from "@/app/_components/home/activity";
 import { MiniCard } from "@/app/_components/home/mini-card";
 import { FeatureIcon, type FeatureIconKind } from "@/app/_components/home/feature-icon";
 import { Reveal } from "@/app/_components/home/reveal";
 import { Silhouettes } from "@/app/_components/home/silhouettes";
+import { getRecentScores, getTopPlayers } from "@/app/data/activity";
 import { getGames, type GameColor } from "@/app/data/games";
 
 const FEATURES: { icon: FeatureIconKind; title: string; desc: string; color: GameColor }[] = [
@@ -39,7 +41,8 @@ const STATS = [
 ];
 
 export default async function Home() {
-  const games = (await getGames()).slice(0, 6);
+  const [allGames, scores, top] = await Promise.all([getGames(), getRecentScores(), getTopPlayers()]);
+  const games = allGames.slice(0, 6);
 
   return (
     <div className="home fade-in">
@@ -123,6 +126,15 @@ export default async function Home() {
             </div>
           ))}
         </div>
+      </Reveal>
+
+      <Reveal className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-yellow">{"// 03"}</div>
+          <h2 className="section-title">ACTIVIDAD EN VIVO</h2>
+          <div className="section-rule"></div>
+        </div>
+        <Activity scores={scores} top={top} />
       </Reveal>
     </div>
   );
