@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { MiniCard } from "@/app/_components/home/mini-card";
 import { FeatureIcon, type FeatureIconKind } from "@/app/_components/home/feature-icon";
 import { Reveal } from "@/app/_components/home/reveal";
 import { Silhouettes } from "@/app/_components/home/silhouettes";
-import type { GameColor } from "@/app/data/games";
+import { getGames, type GameColor } from "@/app/data/games";
 
 const FEATURES: { icon: FeatureIconKind; title: string; desc: string; color: GameColor }[] = [
   {
@@ -31,7 +32,15 @@ const FEATURES: { icon: FeatureIconKind; title: string; desc: string; color: Gam
   },
 ];
 
-export default function Home() {
+const STATS = [
+  { n: "12+", u: "JUEGOS", s: "Y CONTANDO" },
+  { n: "MILES", u: "DE PARTIDAS", s: "JUGADAS CADA DÍA" },
+  { n: "GLOBAL", u: "RANKING", s: "COMPITE CON EL MUNDO" },
+];
+
+export default async function Home() {
+  const games = (await getGames()).slice(0, 6);
+
   return (
     <div className="home fade-in">
       <section className="home-hero">
@@ -81,6 +90,36 @@ export default function Home() {
               <FeatureIcon kind={f.icon} />
               <div className="ft-title pixel">{f.title}</div>
               <div className="ft-desc">{f.desc}</div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-cyan">{"// 02"}</div>
+          <h2 className="section-title">JUEGOS DISPONIBLES AHORA</h2>
+          <div className="section-rule"></div>
+        </div>
+        <div className="mini-rail">
+          {games.map((g) => (
+            <MiniCard key={g.id} game={g} />
+          ))}
+        </div>
+        <div style={{ textAlign: "center", marginTop: 24 }}>
+          <Link href="/biblioteca" className="btn lg">
+            VER TODOS LOS JUEGOS →
+          </Link>
+        </div>
+      </Reveal>
+
+      <Reveal className="home-stats">
+        <div className="stats-inner">
+          {STATS.map((st, i) => (
+            <div key={st.n} className="stat-block" style={{ transitionDelay: `${i * 90}ms` }}>
+              <div className="stat-n neon-yellow">{st.n}</div>
+              <div className="stat-u pixel">{st.u}</div>
+              <div className="stat-s">{st.s}</div>
             </div>
           ))}
         </div>
