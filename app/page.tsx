@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Activity } from "@/app/_components/home/activity";
 import { MiniCard } from "@/app/_components/home/mini-card";
 import { FeatureIcon, type FeatureIconKind } from "@/app/_components/home/feature-icon";
+import { Pricing } from "@/app/_components/home/pricing";
 import { Reveal } from "@/app/_components/home/reveal";
 import { Silhouettes } from "@/app/_components/home/silhouettes";
 import { getRecentScores, getTopPlayers } from "@/app/data/activity";
@@ -135,6 +136,23 @@ export default async function Home() {
           <div className="section-rule"></div>
         </div>
         <Activity scores={scores} top={top} />
+      </Reveal>
+
+      <Reveal className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-green">{"// 04"}</div>
+          <h2 className="section-title">PRECIOS</h2>
+          <div className="section-rule"></div>
+        </div>
+        <Pricing />
+      </Reveal>
+
+      <Reveal className="home-final">
+        <h2 className="final-title pixel">¿LISTO PARA JUGAR?</h2>
+        <Link href="/biblioteca" className="btn xl pulse final-cta">
+          INSERTAR MONEDA →
+        </Link>
+        <div className="final-tag">Gratis. Sin registro obligatorio. Empieza en segundos.</div>
       </Reveal>
     </div>
   );

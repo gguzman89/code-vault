@@ -112,26 +112,26 @@ Solo `reveal.tsx` es client.
 
 ## Criterios de aceptación
 
-- [ ] `pnpm build` termina sin errores.
-- [ ] `pnpm lint` termina sin errores.
-- [ ] La consola no muestra errores ni warnings de hidratación en `/` y `/biblioteca`.
-- [ ] `/` muestra hero, secciones `// 01` a `// 04`, stats y CTA final, en ese orden.
-- [ ] `/` muestra 8 silhouettes decorativas con `aria-hidden="true"`.
-- [ ] Ningún texto de `/` menciona "Arkanoid", "Tetris" ni "Snake".
-- [ ] "▶ EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS →" e "INSERTAR MONEDA →" navegan a `/biblioteca`.
-- [ ] "✦ CREAR CUENTA" y "EMPEZAR GRATIS →" navegan a `/login`.
-- [ ] El rail muestra 6 mini cards; clic en una navega a `/juegos/[id]` de ese juego.
-- [ ] El ticker muestra 7 filas y el top 5 filas; "VER SALÓN →" navega a `/salon`.
-- [ ] Stats muestran "12+", "MILES" y "GLOBAL".
-- [ ] Las secciones con `reveal` reciben la clase `in` al entrar en viewport.
-- [ ] Con `prefers-reduced-motion: reduce` las secciones son visibles sin scroll y las silhouettes no se mueven.
-- [ ] `/biblioteca` se ve igual que la `/` previa: buscador, chips y 8 tarjetas.
-- [ ] Navbar muestra "Inicio", "Biblioteca", "Salón de la Fama" en barra y panel móvil.
-- [ ] "Inicio" tiene clase `active` solo en `/`; "Biblioteca" en `/biblioteca` y `/juegos/*`.
-- [ ] "VOLVER AL VAULT" del detalle y "VOLVER A LA BIBLIOTECA" del salón navegan a `/biblioteca`.
-- [ ] Logo del navbar y botón de la 404 navegan a `/`.
-- [ ] Con ancho < 900px la grilla de actividad y la de precios pasan a 1 columna.
-- [ ] `app/globals.css` no contiene clases `about-*`, `contact-*` ni `gp-*`.
+- [x] `pnpm build` termina sin errores.
+- [ ] `pnpm lint` termina sin errores. (falla solo por `references/templates/*.jsx`, previo a esta spec; `app/` pasa limpio)
+- [x] La consola no muestra errores ni warnings de hidratación en `/` y `/biblioteca`.
+- [x] `/` muestra hero, secciones `// 01` a `// 04`, stats y CTA final, en ese orden.
+- [x] `/` muestra 8 silhouettes decorativas con `aria-hidden="true"`.
+- [x] Ningún texto de `/` menciona "Arkanoid", "Tetris" ni "Snake".
+- [x] "▶ EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS →" e "INSERTAR MONEDA →" navegan a `/biblioteca`.
+- [x] "✦ CREAR CUENTA" y "EMPEZAR GRATIS →" navegan a `/login`.
+- [x] El rail muestra 6 mini cards; clic en una navega a `/juegos/[id]` de ese juego.
+- [x] El ticker muestra 7 filas y el top 5 filas; "VER SALÓN →" navega a `/salon`.
+- [x] Stats muestran "12+", "MILES" y "GLOBAL".
+- [x] Las secciones con `reveal` reciben la clase `in` al entrar en viewport.
+- [x] Con `prefers-reduced-motion: reduce` las secciones son visibles sin scroll y las silhouettes no se mueven.
+- [x] `/biblioteca` se ve igual que la `/` previa: buscador, chips y 8 tarjetas.
+- [x] Navbar muestra "Inicio", "Biblioteca", "Salón de la Fama" en barra y panel móvil.
+- [x] "Inicio" tiene clase `active` solo en `/`; "Biblioteca" en `/biblioteca` y `/juegos/*`.
+- [x] "VOLVER AL VAULT" del detalle y "VOLVER A LA BIBLIOTECA" del salón navegan a `/biblioteca`.
+- [x] Logo del navbar y botón de la 404 navegan a `/`.
+- [x] Con ancho < 900px la grilla de actividad y la de precios pasan a 1 columna.
+- [x] `app/globals.css` no contiene clases `about-*`, `contact-*` ni `gp-*`.
 
 ## Decisiones
 
