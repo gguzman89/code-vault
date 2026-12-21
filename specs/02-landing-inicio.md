@@ -1,6 +1,6 @@
 # SPEC 02 — Página de inicio (landing)
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-18
 > **Objetivo:** Reemplazar `/` por la landing de `references/templates/home-about/home.jsx` y mover la Biblioteca a `/biblioteca`, con datos ficticios y estilos portados del template.
