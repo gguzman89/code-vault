@@ -4,10 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-type Section = "biblioteca" | "salon" | "auth";
+type Section = "inicio" | "biblioteca" | "salon" | "auth";
 
 function sectionFor(pathname: string): Section | null {
-  if (pathname === "/" || pathname.startsWith("/juegos/")) return "biblioteca";
+  if (pathname === "/") return "inicio";
+  if (pathname === "/biblioteca" || pathname.startsWith("/juegos/")) return "biblioteca";
   if (pathname === "/salon") return "salon";
   if (pathname === "/login") return "auth";
   return null;
@@ -30,7 +31,10 @@ export function Nav() {
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={activeClass("biblioteca")}>
+          <Link href="/" className={activeClass("inicio")}>
+            Inicio
+          </Link>
+          <Link href="/biblioteca" className={activeClass("biblioteca")}>
             Biblioteca
           </Link>
           <Link href="/salon" className={activeClass("salon")}>
@@ -62,7 +66,10 @@ export function Nav() {
         <div className="pixel neon-cyan" style={{ fontSize: 11, marginBottom: 16 }}>
           MENÚ
         </div>
-        <Link href="/" className={activeClass("biblioteca")} onClick={close}>
+        <Link href="/" className={activeClass("inicio")} onClick={close}>
+          Inicio
+        </Link>
+        <Link href="/biblioteca" className={activeClass("biblioteca")} onClick={close}>
           Biblioteca
         </Link>
         <Link href="/salon" className={activeClass("salon")} onClick={close}>
