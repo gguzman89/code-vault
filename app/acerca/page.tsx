@@ -1,3 +1,4 @@
+import { Reveal } from "@/app/_components/home/reveal";
 import { HighlightIcon, type HighlightIconKind } from "@/app/_components/about/highlight-icon";
 
 const HIGHLIGHTS: { icon: HighlightIconKind; text: string; color: string }[] = [
@@ -27,6 +28,34 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      <Reveal className="about-divider" aria-hidden>
+        <div className="div-bar"></div>
+        <div className="div-pixels">
+          {Array.from({ length: 24 }, (_, i) => (
+            <span key={i} style={{ animationDelay: `${i * 80}ms` }}></span>
+          ))}
+        </div>
+        <div className="div-bar"></div>
+      </Reveal>
+
+      <Reveal className="about-contact">
+        <div className="contact-grid">
+          <div className="contact-intro">
+            <div className="kicker pixel neon-cyan">▸ CONTACTO</div>
+            <h2 className="contact-title">CONTÁCTANOS</h2>
+            <p className="contact-sub">
+              ¿Tienes alguna sugerencia, quieres proponer un juego, o simplemente quieres saludar?
+              Escríbenos.
+            </p>
+            <div className="contact-tips">
+              <div className="tip"><span className="tip-led"></span>RESPUESTA EN 24-48H</div>
+              <div className="tip"><span className="tip-led y"></span>SUGERENCIAS BIENVENIDAS</div>
+              <div className="tip"><span className="tip-led m"></span>SIN SPAM, JAMÁS</div>
+            </div>
+          </div>
+        </div>
+      </Reveal>
     </div>
   );
 }
