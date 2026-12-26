@@ -1,6 +1,6 @@
 # SPEC 03 — Página Acerca de y contacto por correo (Resend)
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-23
 > **Objetivo:** Portar `references/templates/home-about/about.jsx` a `/acerca` y hacer que su formulario de contacto, protegido con Cloudflare Turnstile, envíe un correo real al equipo mediante un Route Handler que usa Resend.
