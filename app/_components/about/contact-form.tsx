@@ -1,26 +1,31 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { CONTACT_LIMITS } from "@/app/lib/contact";
 
 type FormState = { name: string; email: string; message: string };
 
 const EMPTY: FormState = { name: "", email: "", message: "" };
 const FALLBACK_ERROR = "No se pudo enviar el mensaje. Intenta de nuevo.";
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
-// Contact form: shakes on empty fields, posts to /api/contacto, shows the VAULT-OS terminal on success.
+// Contact form: shakes on empty fields, posts to /api/contacto with a Turnstile token,
+// shows the VAULT-OS terminal on success.
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [sentName, setSentName] = useState<string | null>(null);
   const [shake, setShake] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileInstance>(undefined);
 
   const update = (field: keyof FormState) => (value: string) => setForm({ ...form, [field]: value });
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (sending) return;
+    if (sending || !token) return;
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setShake(true);
       setTimeout(() => setShake(false), 400);
@@ -33,7 +38,7 @@ export function ContactForm() {
       const res = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, token }),
       });
       const data: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -44,6 +49,9 @@ export function ContactForm() {
     } catch {
       setError(FALLBACK_ERROR);
     } finally {
+      // Tokens are single-use: drop it and get a fresh one (the widget remounts after success).
+      setToken(null);
+      turnstileRef.current?.reset();
       setSending(false);
     }
   };
@@ -90,12 +98,22 @@ export function ContactForm() {
               maxLength={CONTACT_LIMITS.message}
             ></textarea>
           </div>
+          <div style={{ marginBottom: 12 }}>
+            <Turnstile
+              ref={turnstileRef}
+              siteKey={TURNSTILE_SITE_KEY}
+              options={{ theme: "dark" }}
+              onSuccess={setToken}
+              onExpire={() => setToken(null)}
+              onError={() => setToken(null)}
+            />
+          </div>
           {error && (
             <p className="contact-error" role="alert">
               [ERR] {error}
             </p>
           )}
-          <button className="btn xl press" type="submit" style={{ width: "100%" }} disabled={sending}>
+          <button className="btn xl press" type="submit" style={{ width: "100%" }} disabled={sending || !token}>
             {sending ? "▶  ENVIANDO…" : "▶  ENVIAR MENSAJE"}
           </button>
         </>
