@@ -1,4 +1,5 @@
 import { Reveal } from "@/app/_components/home/reveal";
+import { ContactForm } from "@/app/_components/about/contact-form";
 import { HighlightIcon, type HighlightIconKind } from "@/app/_components/about/highlight-icon";
 
 const HIGHLIGHTS: { icon: HighlightIconKind; text: string; color: string }[] = [
@@ -54,6 +55,8 @@ export default function AboutPage() {
               <div className="tip"><span className="tip-led m"></span>SIN SPAM, JAMÁS</div>
             </div>
           </div>
+
+          <ContactForm />
         </div>
       </Reveal>
     </div>
