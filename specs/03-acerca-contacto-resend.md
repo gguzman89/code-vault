@@ -210,6 +210,8 @@ La página reutiliza `Reveal` de SPEC 02 para el divider y la sección contacto.
 - **No:** hCaptcha (puzzles de imágenes) ni reCAPTCHA v3 (tracking de Google y umbral de score).
 - **Sí:** widget visible en modo managed. El usuario ve el estado del captcha.
 - **No:** widget invisible.
+- **Sí:** widget en tamaño `compact` (150×140) con viewport ≤ 440px y `normal` (300×65) por encima. El tamaño `normal` mide 300px fijos y en mobile el formulario es más angosto, así que se cortaba el logo de Cloudflare. Se remonta al cruzar el corte y emite un token nuevo. Agregado durante la implementación tras revisar el responsive.
+- **No:** `size: "flexible"`. Su ancho mínimo también es 300px y en 375px se sigue cortando.
 - **Sí:** `@marsidev/react-turnstile`. Maneja carga del script, reset y expiración del token.
 - **No:** script manual con `window.turnstile`.
 - **Sí:** fail-closed: si siteverify falla o no responde, 403 y no se envía. Decisión del usuario.

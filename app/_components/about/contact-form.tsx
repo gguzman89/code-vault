@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { CONTACT_LIMITS } from "@/app/lib/contact";
 
@@ -9,6 +9,24 @@ type FormState = { name: string; email: string; message: string };
 const EMPTY: FormState = { name: "", email: "", message: "" };
 const FALLBACK_ERROR = "No se pudo enviar el mensaje. Intenta de nuevo.";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+
+// The "normal" widget is a fixed 300px wide; below this viewport width the form is narrower
+// than that, so switch to the 150px "compact" widget instead of letting it get clipped.
+const COMPACT_QUERY = "(max-width: 440px)";
+
+function subscribeCompact(onChange: () => void) {
+  const mql = window.matchMedia(COMPACT_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+
+function useCompactWidget() {
+  return useSyncExternalStore(
+    subscribeCompact,
+    () => window.matchMedia(COMPACT_QUERY).matches,
+    () => false,
+  );
+}
 
 // Contact form: shakes on empty fields, posts to /api/contacto with a Turnstile token,
 // shows the VAULT-OS terminal on success.
@@ -20,6 +38,7 @@ export function ContactForm() {
   const [error, setError] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance>(undefined);
+  const widgetSize = useCompactWidget() ? "compact" : "normal";
 
   const update = (field: keyof FormState) => (value: string) => setForm({ ...form, [field]: value });
 
@@ -100,9 +119,11 @@ export function ContactForm() {
           </div>
           <div style={{ marginBottom: 12 }}>
             <Turnstile
+              // Turnstile can't change size in place: remount on size change; the new widget issues a new token.
+              key={widgetSize}
               ref={turnstileRef}
               siteKey={TURNSTILE_SITE_KEY}
-              options={{ theme: "dark" }}
+              options={{ theme: "dark", size: widgetSize }}
               onSuccess={setToken}
               onExpire={() => setToken(null)}
               onError={() => setToken(null)}
