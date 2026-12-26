@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Landing section that fades in the first time it enters the viewport.
-export function Reveal({ className = "", children }: { className?: string; children: ReactNode }) {
+export function Reveal({
+  className = "",
+  "aria-hidden": ariaHidden,
+  children,
+}: {
+  className?: string;
+  "aria-hidden"?: boolean;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -24,7 +32,11 @@ export function Reveal({ className = "", children }: { className?: string; child
   }, []);
 
   return (
-    <section ref={ref} className={`${className} reveal${visible ? " in" : ""}`}>
+    <section
+      ref={ref}
+      className={`${className} reveal${visible ? " in" : ""}`}
+      aria-hidden={ariaHidden}
+    >
       {children}
     </section>
   );
